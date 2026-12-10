@@ -36,11 +36,17 @@ class UserMemberships extends PureComponent {
   // Switching organization uses the current token (empty api key), so no
   // re-authentication is needed: a rokka token is valid for the user across
   // all organizations they are a member of.
+  // The callback has to call `done()`: that's what puts the new organization
+  // into the state and localStorage. Navigate after it, so the dashboard
+  // mounts with the new organization already set.
   switchOrganization = (organization) => {
     if (organization === this.props.auth.organization) {
       return
     }
-    login(organization, '', () => this.props.router.history.push('/'))
+    login(organization, '', (done) => {
+      done()
+      this.props.router.history.push('/')
+    }).catch(() => {})
   }
 
   getTable = (data) => {

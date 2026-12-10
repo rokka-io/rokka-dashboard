@@ -58,6 +58,15 @@ test('clicking another organization switches to it via login()', async () => {
     .findAllByType('button')
     .find((b) => b.props.children === 'Switch to this organization')
   expect(switchButton).toBeDefined()
+  const done = jest.fn()
+  // like the real login(): hand `done` to the success callback
+  login.mockImplementation((org, key, successCb) => {
+    successCb(done)
+    return Promise.resolve()
+  })
   act(() => switchButton.props.onClick())
   expect(login).toHaveBeenCalledWith('otherorg', '', expect.any(Function))
+  // without done() the organization in the state never changes
+  expect(done).toHaveBeenCalled()
+  expect(props.router.history.push).toHaveBeenCalledWith('/')
 })

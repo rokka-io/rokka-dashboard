@@ -127,8 +127,17 @@ class ImageList extends PureComponent {
       search[fieldName] = searchValue
     }
 
-    rokka()
-      .sourceimages.list(this.props.organization, { limit: this.props.limit, offset, search, sort })
+    const hash = search.hash ? search.hash.trim() : ''
+    const request = hash
+      ? this.loadImageByHash(hash)
+      : rokka().sourceimages.list(this.props.organization, {
+          limit: this.props.limit,
+          offset,
+          search,
+          sort,
+        })
+
+    request
       .then(({ body }) => {
         const { fields } = this.state
         const items = body.items.filter(({ hash }) => !deletedImages.includes(hash))
@@ -177,6 +186,23 @@ class ImageList extends PureComponent {
       })
       .catch((err) => {
         console.error(err)
+      })
+  }
+
+  /**
+   * A hash is looked up directly instead of through the search: a freshly uploaded image only
+   * reaches the search index (queue → Elasticsearch) after a few seconds, the direct lookup
+   * finds it right away. Resolves to the same shape as a list response.
+   */
+  loadImageByHash(hash) {
+    return rokka()
+      .sourceimages.get(this.props.organization, hash)
+      .then(({ body }) => ({ body: { total: 1, items: [body] } }))
+      .catch((err) => {
+        if (err && (err.statusCode === 404 || err.statusCode === 400)) {
+          return { body: { total: 0, items: [] } }
+        }
+        throw err
       })
   }
 

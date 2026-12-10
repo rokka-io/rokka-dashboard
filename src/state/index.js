@@ -117,7 +117,15 @@ export function login(organization, apiKey, successCb, totp = null) {
       removeAlert()
 
       const done = () => {
+        const previousOrganization = internalState.auth && internalState.auth.organization
+        // Stacks and images are per organization: on a switch, drop the old
+        // organization's so they get loaded again for the new one.
+        const orgScoped =
+          previousOrganization && previousOrganization !== organization
+            ? { stacks: {}, stackClone: {}, uploadedImages: [], deletedImages: [] }
+            : {}
         updateState({
+          ...orgScoped,
           auth: {
             organization,
             apiToken: rka.user.getTokenIsValidFor() > 0 ? rka.user.getToken() : null,

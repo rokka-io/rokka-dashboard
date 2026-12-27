@@ -337,6 +337,16 @@ exports[`NewStack does render with a previewImage 1`] = `
                             value="resize"
                           >
                             <option
+                              value="resize"
+                            >
+                              resize
+                            </option>
+                            <option
+                              value="crop"
+                            >
+                              crop
+                            </option>
+                            <option
                               value="alpha"
                             >
                               alpha
@@ -357,11 +367,6 @@ exports[`NewStack does render with a previewImage 1`] = `
                               composition
                             </option>
                             <option
-                              value="crop"
-                            >
-                              crop
-                            </option>
-                            <option
                               value="dropshadow"
                             >
                               dropshadow
@@ -380,11 +385,6 @@ exports[`NewStack does render with a previewImage 1`] = `
                               value="primitive"
                             >
                               primitive
-                            </option>
-                            <option
-                              value="resize"
-                            >
-                              resize
                             </option>
                             <option
                               value="rotate"
@@ -843,6 +843,16 @@ exports[`NewStack does render with minimal props 1`] = `
                             value="resize"
                           >
                             <option
+                              value="resize"
+                            >
+                              resize
+                            </option>
+                            <option
+                              value="crop"
+                            >
+                              crop
+                            </option>
+                            <option
                               value="alpha"
                             >
                               alpha
@@ -863,11 +873,6 @@ exports[`NewStack does render with minimal props 1`] = `
                               composition
                             </option>
                             <option
-                              value="crop"
-                            >
-                              crop
-                            </option>
-                            <option
                               value="dropshadow"
                             >
                               dropshadow
@@ -886,11 +891,6 @@ exports[`NewStack does render with minimal props 1`] = `
                               value="primitive"
                             >
                               primitive
-                            </option>
-                            <option
-                              value="resize"
-                            >
-                              resize
                             </option>
                             <option
                               value="rotate"
@@ -1283,6 +1283,16 @@ exports[`NewStack does render with stackOptions 1`] = `
                             value="resize"
                           >
                             <option
+                              value="resize"
+                            >
+                              resize
+                            </option>
+                            <option
+                              value="crop"
+                            >
+                              crop
+                            </option>
+                            <option
                               value="alpha"
                             >
                               alpha
@@ -1303,11 +1313,6 @@ exports[`NewStack does render with stackOptions 1`] = `
                               composition
                             </option>
                             <option
-                              value="crop"
-                            >
-                              crop
-                            </option>
-                            <option
                               value="dropshadow"
                             >
                               dropshadow
@@ -1326,11 +1331,6 @@ exports[`NewStack does render with stackOptions 1`] = `
                               value="primitive"
                             >
                               primitive
-                            </option>
-                            <option
-                              value="resize"
-                            >
-                              resize
                             </option>
                             <option
                               value="rotate"
@@ -1813,6 +1813,16 @@ exports[`NewStack does render with stacks 1`] = `
                             value="resize"
                           >
                             <option
+                              value="resize"
+                            >
+                              resize
+                            </option>
+                            <option
+                              value="crop"
+                            >
+                              crop
+                            </option>
+                            <option
                               value="alpha"
                             >
                               alpha
@@ -1833,11 +1843,6 @@ exports[`NewStack does render with stacks 1`] = `
                               composition
                             </option>
                             <option
-                              value="crop"
-                            >
-                              crop
-                            </option>
-                            <option
                               value="dropshadow"
                             >
                               dropshadow
@@ -1856,11 +1861,6 @@ exports[`NewStack does render with stacks 1`] = `
                               value="primitive"
                             >
                               primitive
-                            </option>
-                            <option
-                              value="resize"
-                            >
-                              resize
                             </option>
                             <option
                               value="rotate"
@@ -3381,6 +3381,16 @@ exports[`newStack does render with clone stack props 1`] = `
                             value="resize"
                           >
                             <option
+                              value="resize"
+                            >
+                              resize
+                            </option>
+                            <option
+                              value="crop"
+                            >
+                              crop
+                            </option>
+                            <option
                               value="alpha"
                             >
                               alpha
@@ -3401,11 +3411,6 @@ exports[`newStack does render with clone stack props 1`] = `
                               composition
                             </option>
                             <option
-                              value="crop"
-                            >
-                              crop
-                            </option>
-                            <option
                               value="dropshadow"
                             >
                               dropshadow
@@ -3424,11 +3429,6 @@ exports[`newStack does render with clone stack props 1`] = `
                               value="primitive"
                             >
                               primitive
-                            </option>
-                            <option
-                              value="resize"
-                            >
-                              resize
                             </option>
                             <option
                               value="rotate"

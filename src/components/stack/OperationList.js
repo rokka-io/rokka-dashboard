@@ -4,6 +4,17 @@ import cx from 'classnames'
 import Operation from '../operations/Operation'
 import StackOperation from '../operations/StackOperation'
 
+const operationPriority = (name) => {
+  if (name === 'resize') return 0
+  if (name === 'crop') return 1
+  return 2
+}
+
+const compareOperationNames = (a, b) => {
+  if (a === b) return 0
+  return operationPriority(a) - operationPriority(b) || (a < b ? -1 : 1)
+}
+
 const OperationList = ({
   onChangeOperation,
   onAddOperation,
@@ -62,7 +73,7 @@ const OperationList = ({
             >
               {Object.keys(availableOperations)
                 .filter((name) => name !== 'noop')
-                .sort()
+                .sort(compareOperationNames)
                 .map((name) => (
                   <option key={name} value={name}>
                     {name}
